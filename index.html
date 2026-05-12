@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <style>
+      body {
+        background-color: hsl(218, 23%, 16%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        margin: 0px;
+        padding: 0px;
+        font-family: sans-serif;
+      }
+      .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        background-color: hsl(217, 19%, 24%);
+        color: white;
+        border-radius: 10px;
+        padding: 10px;
+        margin-top: 300px;
+        padding-bottom: 10px;
+      }
+
+      h1 {
+        text-align: center;
+      }
+      h2 {
+        text-align: center;
+        font-size: 2rem;
+      }
+
+      button {
+        background-color: hsl(150, 100%, 66%);
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 100%;
+      }
+    </style>
+    <div class="container" id="container">
+      <img src="pattern-divider-desktop copy 2.svg" />
+      <h1 id="h1"></h1>
+      <h2 id="h2"></h2>
+      <button id="btn"><img src="icon-dice copy 2.svg" /></button>
+    </div>
+    <script>
+      const box = document.getElementById("container");
+      const url = "https://emojihub.yurace.pro/api/random";
+      async function emoji() {
+        const response = await fetch(url);
+        const data = await response.json();
+        console.log(data);
+        const emojiNAme = document.getElementById("h1");
+        emojiNAme.innerHTML = data.name;
+        box.appendChild(emojiNAme);
+        const htmlCode = document.getElementById("h2");
+        htmlCode.innerHTML = data.htmlCode;
+        box.appendChild(htmlCode);
+      }
+      const btn = document.getElementById("btn");
+      btn.addEventListener("click", emoji);
+    </script>
+  </body>
+</html>
